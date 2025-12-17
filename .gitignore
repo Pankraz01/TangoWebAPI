@@ -22,3 +22,23 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+# Local environment
+.env
+
+# Gradle / Maven build outputs and caches
+.gradle/
+build/
+**/build/
+*.iml
+.idea/
+out/
+/local.properties
+/gradle-app.setting
+/!gradle-wrapper.jar
+
+# VS Code
+.vscode/
+
+# Loom/Fabric run configs
+**/run/
