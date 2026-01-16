@@ -1,10 +1,10 @@
 modLoader = "javafml"
-loaderVersion = "[10,)"
+loaderVersion = "[9,)"
 #issueTrackerURL = ""
 license = "Insert License Here"
 
 [[mods]]
-modId = "tango-webapi"
+modId = "tango_webapi"
 version = "${version}"
 displayName = "TangoWebAPI"
 authors = "Me!"
@@ -13,24 +13,24 @@ This is an example description! Tell everyone what your mod is about!
 '''
 #logoFile = ""
 
-[[dependencies.tango-webapi]]
+[[dependencies.tango_webapi]]
 modId = "neoforge"
 type = "required"
-versionRange = "[21.10,)"
+versionRange = "[21.8,)"
 ordering = "NONE"
 side = "BOTH"
 
-[[dependencies.tango-webapi]]
+[[dependencies.tango_webapi]]
 modId = "minecraft"
 type = "required"
-versionRange = "[1.21.10,)"
+versionRange = "[1.21.8,)"
 ordering = "NONE"
 side = "BOTH"
 
-[[dependencies.tango-webapi]]
+[[dependencies.tango_webapi]]
 modId = "architectury"
 type = "required"
-versionRange = "[18.0.6,)"
+versionRange = "[17.0.8,)"
 ordering = "AFTER"
 side = "BOTH"
 

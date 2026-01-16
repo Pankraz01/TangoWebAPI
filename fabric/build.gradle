@@ -1,6 +1,5 @@
 plugins {
     id 'com.gradleup.shadow'
-    id 'com.modrinth.minotaur'
 }
 
 architectury {
@@ -53,16 +52,4 @@ shadowJar {
 
 remapJar {
     inputFile.set shadowJar.archiveFile
-}
-
-modrinth {
-    token = System.getenv("MODRINTH_TOKEN") ?: (project.findProperty("modrinth.token") as String ?: "")
-    projectId = rootProject.findProperty("modrinth_project_id") ?: "tango-webapi"
-    versionNumber = project.version
-    versionName = "${rootProject.archives_name}-fabric-${project.version}"
-    versionType = "release"
-    gameVersions = [rootProject.minecraft_version]
-    loaders = ["fabric"]
-    uploadFile = remapJar.archiveFile
-    changelog = rootProject.findProperty("modrinth_changelog") ?: "Automated build"
 }

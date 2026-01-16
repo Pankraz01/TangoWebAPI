@@ -2,7 +2,6 @@ plugins {
     id 'dev.architectury.loom' version '1.11-SNAPSHOT' apply false
     id 'architectury-plugin' version '3.4-SNAPSHOT'
     id 'com.gradleup.shadow' version '8.3.6' apply false
-    id 'com.modrinth.minotaur' version '2.8.8' apply false
 }
 
 architectury {
@@ -14,25 +13,10 @@ allprojects {
     version = rootProject.mod_version
 }
 
-// Aggregate Modrinth publish: run modrinth for each platform that applies the plugin.
-tasks.register("modrinthAll") {
-    group = "publishing"
-    description = "Publish all platform builds to Modrinth"
-    dependsOn subprojects
-            .findAll { it.plugins.hasPlugin("com.modrinth.minotaur") }
-            .collect { it.path + ":modrinth" }
-}
-
 subprojects {
     apply plugin: 'dev.architectury.loom'
     apply plugin: 'architectury-plugin'
     apply plugin: 'maven-publish'
-    // Allow calling `./gradlew modrinth` to publish all platform subprojects that have the plugin applied.
-    if (plugins.hasPlugin("com.modrinth.minotaur")) {
-        tasks.named("modrinth") {
-            group = "publishing"
-        }
-    }
 
     base {
         // Set up a suffixed format for the mod jar names, e.g. `example-fabric`.
@@ -74,27 +58,17 @@ subprojects {
     publishing {
         publications {
             mavenJava(MavenPublication) {
-                groupId = "maven.modrinth"
-                artifactId = rootProject.archives_name
+                artifactId = base.archivesName.get()
                 from components.java
             }
         }
 
         // See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
         repositories {
-            // Modrinth Maven for publishing (requires MODRINTH_TOKEN env var)
-            maven {
-                name = "Modrinth"
-                url = uri("https://api.modrinth.com/maven")
-                credentials {
-                    // Modrinth accepts any username; token as password
-                    username = System.getenv("MODRINTH_USERNAME") ?: (project.findProperty("modrinth.username") as String ?: "token")
-                    password = System.getenv("MODRINTH_TOKEN") ?: (project.findProperty("modrinth.token") as String ?: "")
-                }
-                authentication {
-                    basic(BasicAuthentication)
-                }
-            }
+            // Add repositories to publish to here.
+            // Notice: This block does NOT have the same function as the block in the top level.
+            // The repositories here will be used for publishing your artifact, not for
+            // retrieving dependencies.
         }
     }
 }

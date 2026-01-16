@@ -8,7 +8,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 public final class TangoWebAPI {
-    public static final String MOD_ID = "tango-webapi";
+    public static final String MOD_ID = "tango_webapi";
 
     private static final Logger LOGGER = Logger.getLogger("TangoWebAPI");
     private static final WebServerConfig CONFIG = WebServerConfig.load();
