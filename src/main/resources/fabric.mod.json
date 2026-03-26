@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "${id}",
+  "version": "${version}",
+  "name": "${name}",
+  "description": "Gemeinsame WebAPI/Webserver-Grundlage fuer Fabric-Mods (statisch + dynamisch, SSL, Route-Whitelist).",
+  "authors": [
+    "Tango"
+  ],
+  "contact": {
+    "homepage": "https://github.com/mine6/TangoWebAPI",
+    "sources": "https://github.com/mine6/TangoWebAPI"
+  },
+  "license": "MIT",
+  "icon": "assets/tangos-webapi/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "eu.tango.webapi.TangosWebApiMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "${minecraft}"
+  }
+}
