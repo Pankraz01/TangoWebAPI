@@ -39,3 +39,6 @@ replay_*.log
 *.hprof
 *.jfr
 /.gradle-user-stonecutter
+
+# Zugangsdaten
+.env
